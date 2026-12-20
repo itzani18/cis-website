@@ -53,4 +53,8 @@ Variables starting with `VITE_` are visible in the browser. Put CRM keys in a se
 
 ## Hosting
 
-All routes must serve `index.html`. `vercel.json` covers Vercel and `public/_redirects` covers Netlify.
+All routes must serve `index.html` so React Router can handle them.
+
+- **Cloudflare Workers:** `wrangler.jsonc` serves `dist/` and falls back to `index.html` (`not_found_handling: "single-page-application"`). Build command `npm run build`, deploy command `npx wrangler deploy`.
+- **Cloudflare Pages:** no rule needed. Pages falls back to `index.html` by itself when the build has no `404.html`.
+- **Vercel:** `vercel.json`.

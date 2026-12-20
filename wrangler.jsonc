@@ -1,0 +1,9 @@
+{
+  "name": "cis-website",
+  "compatibility_date": "2026-12-01",
+  // Static site only: no Worker script. Unknown paths serve index.html so React Router handles them.
+  "assets": {
+    "directory": "./dist/",
+    "not_found_handling": "single-page-application"
+  }
+}
