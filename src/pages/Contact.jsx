@@ -14,13 +14,13 @@ import { fadeUp, stagger } from '../lib/motion'
 
 const methods = [
   { icon: Phone, title: 'Call the store', detail: company.phoneDisplay, action: 'Call now', href: company.phoneHref },
-  { icon: WhatsAppIcon, title: 'Send a WhatsApp message', detail: company.phoneDisplay, action: 'Open WhatsApp', href: whatsappUrl() },
+  { icon: WhatsAppIcon, title: 'Send a WhatsApp message', detail: company.whatsappDisplay, action: 'Open WhatsApp', href: whatsappUrl() },
   { icon: MapPin, title: 'Visit in person', detail: 'New Rajendra Nagar, Raipur', action: 'Get directions', href: directionsUrl },
 ]
 
 export default function Contact() {
   return (
-    <Page title="Contact Us" description="Contact Choudhary Infocom Solution in New Rajendra Nagar, Raipur. Call or WhatsApp +91 99930 45616, send an enquiry or get directions to the store.">
+    <Page title="Contact Us" description="Contact Choudhary Infocom Solution in New Rajendra Nagar, Raipur. Call +91 99930 45616, message us on WhatsApp, send an enquiry or get directions to the store.">
       <PageIntro title="Contact CIS">
         Call, send a message, visit the store, or tell us what you need using the form below.
       </PageIntro>
