@@ -8,7 +8,7 @@ import { ShopBoard } from '../components/sections/ShopBoard'
 import { StoreVisit } from '../components/sections/StoreVisit'
 import { Button, TextLink } from '../components/ui/Button'
 import { Photo } from '../components/ui/Photo'
-import { DrawLine, Reveal, RevealGroup, RevealItem, Words } from '../components/ui/Reveal'
+import { DrawLine, Reveal, RevealGroup, RevealItem, Wipe, Words } from '../components/ui/Reveal'
 import { Counter } from '../components/ui/Counter'
 import { WhatsAppIcon } from '../components/ui/WhatsAppIcon'
 import { company, yearsInBusiness } from '../data/company'
@@ -171,20 +171,27 @@ function ProductsPreview() {
           <h2 className="h-section max-w-[18ch]">Hardware for desks, offices and server rooms</h2>
           <TextLink to="/products-services">See all products and services</TextLink>
         </Reveal>
-        <RevealGroup as="ul" className="border-t-2 border-board">
+        <ul className="border-t-2 border-board">
           {hardware.map(({ id, title, text, image }) => (
-            <RevealItem as="li" key={id} className="border-b border-mist">
+            <motion.li
+              key={id} {...inView} className="relative"
+              variants={{ hidden: { opacity: 0, x: -56 }, show: { opacity: 1, x: 0, transition: { duration: 0.8, ease } } }}
+            >
               <Link to={`/products-services#${id}`} className="group grid grid-cols-[88px_minmax(0,1fr)_auto] items-center gap-x-5 py-5 transition-colors hover:bg-silk sm:grid-cols-[132px_minmax(0,1fr)_auto] sm:gap-x-8">
-                <span className="block aspect-[4/3] overflow-hidden rounded-card"><Photo image={{ ...image, alt: '' }} sizes="132px" className="transition-transform duration-700 ease-out-soft group-hover:scale-115" /></span>
+                <span className="block aspect-[4/3] overflow-hidden rounded-card">
+                  <Wipe className="h-full" delay={0.2}><Photo image={{ ...image, alt: '' }} sizes="132px" className="transition-transform duration-700 ease-out-soft group-hover:scale-115" /></Wipe>
+                </span>
                 <span className="grid gap-x-8 gap-y-1 transition-transform duration-500 ease-out-soft group-hover:translate-x-2 md:grid-cols-2 md:items-center">
                   <h3 className="text-lg leading-snug font-bold sm:text-xl">{title}</h3>
                   <span className="max-md:hidden">{text}</span>
                 </span>
                 <ArrowRight size={22} className="mr-2 text-pine transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
-            </RevealItem>
+              <DrawLine className="bottom-0 h-px bg-mist" />
+              <span aria-hidden="true" className="absolute bottom-0 left-0 h-0.5 w-0 bg-copper transition-[width] duration-700 ease-out-soft [li:hover>&]:w-full" />
+            </motion.li>
           ))}
-        </RevealGroup>
+        </ul>
       </div>
     </section>
   )

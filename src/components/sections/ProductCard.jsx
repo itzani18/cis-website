@@ -1,4 +1,7 @@
+import { motion } from 'framer-motion'
 import { Check } from 'lucide-react'
+import { ease } from '../../lib/motion'
+import { Wipe } from '../ui/Reveal'
 import { enquiryPath, whatsappUrl } from '../../lib/links'
 import { CardTrace } from '../brand/Trace'
 import { Button } from '../ui/Button'
@@ -11,18 +14,29 @@ export function ProductCard({ item, horizontal = false, sizes = '(min-width: 102
   return (
     <article id={id} className={`card flex h-full flex-col ${horizontal ? 'md:flex-row' : ''}`}>
       <div className={`zoom relative shrink-0 overflow-hidden ${horizontal ? 'h-56 md:h-auto md:w-[42%]' : 'h-56 sm:h-64'}`}>
-        <div className="absolute inset-0"><Photo image={image} sizes={sizes} /></div>
+        <Wipe className="absolute inset-0"><Photo image={image} sizes={sizes} /></Wipe>
+        <span aria-hidden="true" className="sheen" />
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <div className="flex items-start gap-3.5">
-          <Icon size={26} strokeWidth={1.6} className="mt-0.5 shrink-0 text-pine" aria-hidden="true" />
+          <motion.span
+            aria-hidden="true" className="mt-0.5 shrink-0 text-pine"
+            variants={{ hidden: { scale: 0, rotate: -45 }, show: { scale: 1, rotate: 0, transition: { type: 'spring', stiffness: 260, damping: 16, delay: 0.45 } } }}
+          >
+            <Icon size={26} strokeWidth={1.6} />
+          </motion.span>
           <h3 className="text-[1.3125rem] leading-snug font-bold">{title}</h3>
         </div>
         <p className="mt-3">{text}</p>
         {points && (
           <ul className="mt-4 space-y-1.5">
-            {points.map((p) => (
-              <li key={p} className="flex gap-2.5 text-board"><Check size={18} className="mt-1 shrink-0 text-pine" aria-hidden="true" />{p}</li>
+            {points.map((p, i) => (
+              <motion.li
+                key={p} className="flex gap-2.5 text-board"
+                variants={{ hidden: { opacity: 0, x: -16 }, show: { opacity: 1, x: 0, transition: { duration: 0.5, delay: 0.5 + i * 0.1, ease } } }}
+              >
+                <Check size={18} className="mt-1 shrink-0 text-pine" aria-hidden="true" />{p}
+              </motion.li>
             ))}
           </ul>
         )}

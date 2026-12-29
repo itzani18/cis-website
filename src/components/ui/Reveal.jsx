@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ease, fadeUp, inView, stagger } from '../../lib/motion'
 
 /** Fades and lifts its content in once, on scroll. */
@@ -21,6 +21,23 @@ export function DrawLine({ className = '' }) {
       aria-hidden="true" className={`absolute left-0 block w-full origin-left ${className}`}
       variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.9, delay: 0.15, ease } } }}
     />
+  )
+}
+
+/** Uncovers a photograph from left to right. Follows the hidden/show state of its parent. */
+export function Wipe({ className = '', delay = 0.1, children }) {
+  const reduced = useReducedMotion()
+  if (reduced) return <div className={className}>{children}</div>
+  return (
+    <motion.div
+      className={className}
+      variants={{
+        hidden: { clipPath: 'inset(0% 100% 0% 0%)', scale: 1.15 },
+        show: { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, transition: { duration: 1.1, delay, ease } },
+      }}
+    >
+      {children}
+    </motion.div>
   )
 }
 

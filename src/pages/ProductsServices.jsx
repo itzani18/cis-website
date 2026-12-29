@@ -6,10 +6,10 @@ import { CtaBand } from '../components/sections/CtaBand'
 import { PageIntro } from '../components/sections/PageIntro'
 import { ProductCard } from '../components/sections/ProductCard'
 import { Button } from '../components/ui/Button'
-import { Reveal, RevealGroup, RevealItem } from '../components/ui/Reveal'
+import { Reveal } from '../components/ui/Reveal'
 import { WhatsAppIcon } from '../components/ui/WhatsAppIcon'
 import { hardware, services } from '../data/catalogue'
-import { ease } from '../lib/motion'
+import { cardIn, ease, inView } from '../lib/motion'
 import { whatsappUrl } from '../lib/links'
 
 const filters = [
@@ -63,17 +63,17 @@ export default function ProductsServices() {
         Hardware to buy and people to look after it. Choose what you need and send an enquiry for that item directly.
       </PageIntro>
 
-      <AnimatePresence mode="popLayout" initial={false}>
+      <AnimatePresence mode="popLayout">
         {filter !== 'services' && (
           <Block key="hardware" className="pt-16 pb-12 lg:pt-20">
             <Reveal as="h2" className="h-section">Hardware and software</Reveal>
-            <RevealGroup as="ul" className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+            <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
               {hardware.map((item, i) => (
-                <RevealItem as="li" key={item.id} className={i < 2 ? 'lg:col-span-3' : `lg:col-span-2 ${i === 4 ? 'md:col-span-2' : ''}`}>
+                <motion.li key={item.id} {...inView} variants={cardIn} custom={(i < 2 ? i : i - 2) * 0.14} className={i < 2 ? 'lg:col-span-3' : `lg:col-span-2 ${i === 4 ? 'md:col-span-2' : ''}`}>
                   <ProductCard item={item} sizes={i < 2 ? '(min-width: 1024px) 610px, 100vw' : '(min-width: 1024px) 400px, 100vw'} />
-                </RevealItem>
+                </motion.li>
               ))}
-            </RevealGroup>
+            </ul>
           </Block>
         )}
         {filter !== 'hardware' && (
@@ -82,11 +82,13 @@ export default function ProductsServices() {
               <h2 className="h-section">Services</h2>
               <p className="lead max-w-[48ch] lg:justify-self-end">For equipment bought from CIS, and for equipment you already own.</p>
             </Reveal>
-            <RevealGroup as="ul" className="mt-10 grid gap-6 xl:grid-cols-2">
-              {services.map((item) => (
-                <RevealItem as="li" key={item.id}><ProductCard item={item} horizontal sizes="(min-width: 768px) 400px, 100vw" /></RevealItem>
+            <ul className="mt-10 grid gap-6 xl:grid-cols-2">
+              {services.map((item, i) => (
+                <motion.li key={item.id} {...inView} variants={cardIn} custom={(i % 2) * 0.16}>
+                  <ProductCard item={item} horizontal sizes="(min-width: 768px) 400px, 100vw" />
+                </motion.li>
               ))}
-            </RevealGroup>
+            </ul>
           </Block>
         )}
       </AnimatePresence>
