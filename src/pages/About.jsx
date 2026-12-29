@@ -57,7 +57,7 @@ export default function About() {
           <RevealGroup as="ul" className="grid gap-px overflow-hidden rounded-card border border-mist bg-mist sm:grid-cols-2">
             {ways.map(({ icon: Icon, title, text }) => (
               <RevealItem as="li" key={title} className="group bg-white p-7">
-                <Icon size={30} strokeWidth={1.5} className="text-pine transition-transform duration-500 ease-out-soft group-hover:-translate-y-1" aria-hidden="true" />
+                <Icon size={30} strokeWidth={1.5} className="text-steel transition-transform duration-500 ease-out-soft group-hover:-translate-y-1" aria-hidden="true" />
                 <h3 className="mt-5 text-lg font-bold">{title}</h3>
                 <p className="mt-1.5">{text}</p>
               </RevealItem>
@@ -66,14 +66,14 @@ export default function About() {
         </div>
       </section>
 
-      <section className="on-dark section bg-board">
+      <section className="on-dark section bg-navy">
         <RevealGroup className="shell grid gap-x-16 gap-y-14 md:grid-cols-2">
           {[
             { icon: Target, title: 'Our mission', text: 'To keep our customers’ work moving by supplying suitable IT equipment and supporting it dependably.' },
             { icon: Eye, title: 'Our vision', text: 'To be the IT hardware and support company that organisations and individuals in Chhattisgarh turn to first.' },
           ].map(({ icon: Icon, title, text }) => (
             <RevealItem key={title}>
-              <Icon size={36} strokeWidth={1.4} className="text-copper" aria-hidden="true" />
+              <Icon size={36} strokeWidth={1.4} className="text-gold" aria-hidden="true" />
               <h2 className="mt-6 text-xl font-bold text-white">{title}</h2>
               <p className="mt-3 max-w-[30ch] font-display text-2xl leading-snug font-medium tracking-tight text-white/95 lg:text-[1.75rem]">{text}</p>
             </RevealItem>
@@ -86,8 +86,8 @@ export default function About() {
           <Reveal as="h2" className="h-section">What we hold to</Reveal>
           <RevealGroup as="ul" className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {values.map(({ title, text }) => (
-              <RevealItem as="li" key={title} className="group relative border-t border-[#c3d3c8] pt-6">
-                <span className="absolute -top-[5px] left-0 size-[9px] rounded-full bg-pine transition-[background-color,translate] duration-500 ease-out-soft group-hover:translate-x-6 group-hover:bg-copper" aria-hidden="true" />
+              <RevealItem as="li" key={title} className="group relative border-t border-[#c5d1e2] pt-6">
+                <span className="absolute -top-[5px] left-0 size-[9px] rounded-full bg-steel transition-[background-color,translate] duration-500 ease-out-soft group-hover:translate-x-6 group-hover:bg-gold" aria-hidden="true" />
                 <h3 className="text-lg font-bold">{title}</h3>
                 <p className="mt-2">{text}</p>
               </RevealItem>
@@ -102,13 +102,13 @@ export default function About() {
           <ol className="relative mt-14 grid gap-12 md:grid-cols-2 md:gap-0">
             <motion.span
               aria-hidden="true" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true, margin: '0px 0px -20% 0px' }} transition={{ duration: 1.4, ease }}
-              className="absolute top-[11px] left-0 hidden h-0.5 w-full origin-left bg-pine md:block"
+              className="absolute top-[11px] left-0 hidden h-0.5 w-full origin-left bg-steel md:block"
             />
-            <span aria-hidden="true" className="absolute top-3 bottom-0 left-[11px] w-0.5 bg-[#c3d3c8] md:hidden" />
+            <span aria-hidden="true" className="absolute top-3 bottom-0 left-[11px] w-0.5 bg-[#c5d1e2] md:hidden" />
             {timeline.map(({ when, title, text }, i) => (
               <Reveal as="li" key={when} className="relative pl-12 md:pr-12 md:pl-0">
-                <span className={`absolute top-0 left-0 size-6 rounded-full border-[3px] border-pine md:static md:block ${i === timeline.length - 1 ? 'bg-copper' : 'bg-silk'}`} aria-hidden="true" />
-                <p className="font-display text-5xl leading-none font-bold tracking-tight text-board md:mt-8 lg:text-6xl">{when}</p>
+                <span className={`absolute top-0 left-0 size-6 rounded-full border-[3px] border-steel md:static md:block ${i === timeline.length - 1 ? 'bg-gold' : 'bg-porcelain'}`} aria-hidden="true" />
+                <p className="font-display text-5xl leading-none font-bold tracking-tight text-navy md:mt-8 lg:text-6xl">{when}</p>
                 <h3 className="mt-5 text-xl font-bold">{title}</h3>
                 <p className="mt-2 max-w-[48ch]">{text}</p>
               </Reveal>

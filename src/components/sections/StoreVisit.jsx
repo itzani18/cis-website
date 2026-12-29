@@ -9,7 +9,7 @@ export function StoreVisit() {
     <section aria-labelledby="visit" className="bg-white py-[clamp(72px,9vw,128px)]">
       <Reveal className="shell">
         <div className="grid overflow-hidden rounded-panel border border-mist lg:grid-cols-[minmax(0,.75fr)_minmax(0,1.25fr)]">
-          <div className="on-dark bg-board p-8 text-white/85 sm:p-12">
+          <div className="on-dark bg-navy p-8 text-white/85 sm:p-12">
             <h2 id="visit" className="text-3xl font-bold text-white">Visit the store</h2>
             <address className="lead mt-6 not-italic">{company.addressLines.map((l) => <span key={l} className="block">{l}</span>)}</address>
             <p className="mt-6">Please call before you travel to check that the store is open.</p>

@@ -27,7 +27,7 @@ const steps = [
 
 function Hero() {
   return (
-    <section className="on-dark bg-board">
+    <section className="on-dark bg-navy">
       <div className="shell grid items-center gap-x-14 gap-y-12 pt-28 pb-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:pt-32 lg:pb-24">
         <motion.div variants={stagger(0.1, 0.1)} initial="hidden" animate="show">
           <motion.h1 variants={fadeUp} className="h-display text-white">AMC and IT solutions</motion.h1>
@@ -67,18 +67,18 @@ export default function AmcSolutions() {
           <Reveal as="h2" className="h-section max-w-[20ch]">Two kinds of maintenance, one agreement</Reveal>
           <RevealGroup className="mt-12 grid overflow-hidden rounded-card border border-mist md:grid-cols-2" step={0.15}>
             {kinds.map(({ icon: Icon, title, when, text, points }, i) => (
-              <RevealItem key={title} className={`p-7 sm:p-10 ${i ? 'on-dark bg-board text-white/85' : 'bg-silk'}`}>
+              <RevealItem key={title} className={`p-7 sm:p-10 ${i ? 'on-dark bg-navy text-white/85' : 'bg-porcelain'}`}>
                 <div className="flex items-center justify-between gap-4">
-                  <p className={`font-medium ${i ? 'text-copper' : 'text-pine'}`}>{when}</p>
-                  <Icon size={32} strokeWidth={1.5} className={i ? 'text-copper' : 'text-pine'} aria-hidden="true" />
+                  <p className={`font-medium ${i ? 'text-gold' : 'text-steel'}`}>{when}</p>
+                  <Icon size={32} strokeWidth={1.5} className={i ? 'text-gold' : 'text-steel'} aria-hidden="true" />
                 </div>
                 <h3 className={`mt-5 text-2xl font-bold sm:text-3xl ${i ? 'text-white' : ''}`}>{title}</h3>
                 <p className="mt-4 max-w-[48ch]">{text}</p>
                 <ol className="mt-8">
                   {points.map((p, n) => (
                     <li key={p} className="relative pb-5 pl-8 last:pb-0">
-                      {n < points.length - 1 && <span className={`absolute top-3 bottom-[-12px] left-[5px] w-0.5 ${i ? 'bg-white/25' : 'bg-[#c3d3c8]'}`} aria-hidden="true" />}
-                      <span className={`absolute top-[7px] left-0 size-3 rounded-full ${i ? 'bg-copper' : 'bg-pine'}`} aria-hidden="true" />
+                      {n < points.length - 1 && <span className={`absolute top-3 bottom-[-12px] left-[5px] w-0.5 ${i ? 'bg-white/25' : 'bg-[#c5d1e2]'}`} aria-hidden="true" />}
+                      <span className={`absolute top-[7px] left-0 size-3 rounded-full ${i ? 'bg-gold' : 'bg-steel'}`} aria-hidden="true" />
                       {p}
                     </li>
                   ))}
@@ -90,15 +90,15 @@ export default function AmcSolutions() {
           <div className="mt-20 grid items-center gap-x-16 gap-y-10 lg:mt-28 lg:grid-cols-2">
             <Reveal className="aspect-[3/2] overflow-hidden rounded-panel"><Photo image={images.repair} sizes="(min-width: 1024px) 600px, 100vw" /></Reveal>
             <RevealGroup>
-              <RevealItem><MapPinCheck size={38} strokeWidth={1.4} className="text-pine" aria-hidden="true" /></RevealItem>
+              <RevealItem><MapPinCheck size={38} strokeWidth={1.4} className="text-steel" aria-hidden="true" /></RevealItem>
               <RevealItem as="h2" className="h-section mt-5">Support where the equipment is</RevealItem>
               <RevealItem as="p" className="lead mt-5 max-w-[54ch]">
                 Many faults only make sense in place: the cable, the power point, the shared printer, the network. On-site technical support means the problem is checked where it happens.
               </RevealItem>
-              <RevealItem as="div" className="mt-8 border-l-2 border-copper pl-6">
+              <RevealItem as="div" className="mt-8 border-l-2 border-gold pl-6">
                 <h3 className="text-lg font-bold">AMC client references</h3>
                 <p className="mt-2 max-w-[54ch]">
-                  CIS’s AMC client references include <strong className="font-semibold text-board">HUDCO</strong> and <strong className="font-semibold text-board">CSEB</strong>. They are named as client references only and do not indicate a partnership or endorsement.
+                  CIS’s AMC client references include <strong className="font-semibold text-navy">HUDCO</strong> and <strong className="font-semibold text-navy">CSEB</strong>. They are named as client references only and do not indicate a partnership or endorsement.
                 </p>
               </RevealItem>
             </RevealGroup>
@@ -112,8 +112,8 @@ export default function AmcSolutions() {
           <RevealGroup as="ol" step={0.14} className="relative mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map(({ title, text }, i) => (
               <RevealItem as="li" key={title} className="relative">
-                <span className="absolute top-5 left-0 hidden h-0.5 w-[calc(100%+2rem)] bg-[#c3d3c8] lg:block" aria-hidden="true" hidden={i === steps.length - 1} />
-                <span className="relative grid size-10 place-items-center rounded-full bg-board font-display font-bold text-white ring-8 ring-silk">{i + 1}</span>
+                <span className="absolute top-5 left-0 hidden h-0.5 w-[calc(100%+2rem)] bg-[#c5d1e2] lg:block" aria-hidden="true" hidden={i === steps.length - 1} />
+                <span className="relative grid size-10 place-items-center rounded-full bg-navy font-display font-bold text-white ring-8 ring-porcelain">{i + 1}</span>
                 <h3 className="mt-6 text-lg font-bold">{title}</h3>
                 <p className="mt-2 max-w-[34ch]">{text}</p>
               </RevealItem>

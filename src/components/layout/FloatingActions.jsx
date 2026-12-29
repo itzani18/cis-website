@@ -20,7 +20,7 @@ export function FloatingActions() {
             onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' })}
             initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}
             whileHover={{ y: -3 }} whileTap={{ scale: 0.94 }} transition={{ duration: 0.3, ease }}
-            className="grid size-12 place-items-center rounded-full border border-mist bg-white text-board shadow-card transition-colors hover:border-pine hover:text-pine"
+            className="grid size-12 place-items-center rounded-full border border-mist bg-white text-navy shadow-card transition-colors hover:border-steel hover:text-steel"
           >
             <ArrowUp size={20} aria-hidden="true" />
           </motion.button>

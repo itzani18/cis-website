@@ -16,4 +16,11 @@ export const cardIn = {
   show: (delay = 0) => ({ opacity: 1, y: 0, scale: 1, transition: { duration: 0.85, delay, ease } }),
 }
 
+/** Tells a `.luxe` surface where the cursor is. */
+export const spotlight = (e) => {
+  const r = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
+  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
+}
+
 export const inView = { initial: 'hidden', whileInView: 'show', viewport: { once: true, margin: '0px 0px -10% 0px' } }

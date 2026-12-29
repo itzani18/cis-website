@@ -8,7 +8,8 @@ export const company = {
   phoneHref: 'tel:+919993045616',
   // WhatsApp bot (n8n workflow cis_chatbot).
   whatsappNumber: '15559231244',
-  whatsappDisplay: '+1 555 923 1244',
+  // Shown to visitors. Chats still open on the bot number above.
+  whatsappDisplay: '+91 99930 45616',
   addressLines: [
     'RDA Bhakt Mata Karma Complex',
     'Shop No. 29, Ground Floor',

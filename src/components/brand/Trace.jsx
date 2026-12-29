@@ -5,8 +5,8 @@ import { ease } from '../../lib/motion'
 export function CardTrace() {
   return (
     <svg className="trace pointer-events-none absolute right-0 bottom-0 h-9 w-24" viewBox="0 0 128 48" fill="none" aria-hidden="true">
-      <path d="M128 30H72L56 46H0" pathLength="1" stroke="#146c4b" strokeWidth="2.5" />
-      <circle cx="72" cy="30" r="5" fill="#e2a23b" />
+      <path d="M128 30H72L56 46H0" pathLength="1" stroke="#23519f" strokeWidth="2.5" />
+      <circle cx="72" cy="30" r="5" fill="#d6b57a" />
     </svg>
   )
 }
@@ -33,7 +33,7 @@ export function PanelTrace({ className = '' }) {
             variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { duration: 1.4, delay: i * 0.14, ease } } }}
           />
           <motion.circle
-            cx={end[0]} cy={end[1]} r="6" fill={i === 1 ? '#e2a23b' : '#7fb59c'}
+            cx={end[0]} cy={end[1]} r="6" fill={i === 1 ? '#d6b57a' : '#8ca3c4'}
             variants={{ hidden: { scale: 0 }, show: { scale: 1, transition: { delay: 1 + i * 0.14, duration: 0.4 } } }}
           />
         </g>

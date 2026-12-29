@@ -27,7 +27,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <a href="#main" className="btn btn-primary fixed! top-3 left-3 z-[100] -translate-y-24 focus:translate-y-0">Skip to content</a>
       <Navbar />
-      <motion.div aria-hidden="true" style={{ scaleX: scrollYProgress }} className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-copper" />
+      <motion.div aria-hidden="true" style={{ scaleX: scrollYProgress }} className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gold" />
       <main id="main" ref={main} tabIndex={-1} className="min-h-screen outline-none">
         <AnimatePresence mode="wait" onExitComplete={afterExit}>
           <motion.div

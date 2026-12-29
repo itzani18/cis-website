@@ -17,7 +17,7 @@ const Column = ({ title, children }) => (
 
 export function Footer() {
   return (
-    <footer className="on-dark bg-board text-white/75">
+    <footer className="on-dark bg-navy text-white/75">
       <div className="shell grid gap-x-10 gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_.8fr_1.2fr_1.4fr] lg:py-20">
         <div>
           <Logo light />
@@ -35,14 +35,14 @@ export function Footer() {
         </Column>
         <Column title="Contact">
           <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="flex gap-3 py-1.5 transition-colors hover:text-white">
-            <MapPin size={20} className="mt-1 shrink-0 text-copper" aria-hidden="true" />
+            <MapPin size={20} className="mt-1 shrink-0 text-gold" aria-hidden="true" />
             <address className="not-italic">{company.addressLines.map((l) => <span key={l} className="block">{l}</span>)}</address>
           </a>
           <a href={company.phoneHref} className="mt-2 flex min-h-11 items-center gap-3 transition-colors hover:text-white">
-            <Phone size={20} className="shrink-0 text-copper" aria-hidden="true" />{company.phoneDisplay}
+            <Phone size={20} className="shrink-0 text-gold" aria-hidden="true" />{company.phoneDisplay}
           </a>
           <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-3 transition-colors hover:text-white">
-            <WhatsAppIcon size={20} className="shrink-0 text-copper" />Message on WhatsApp
+            <WhatsAppIcon size={20} className="shrink-0 text-gold" />Message on WhatsApp
           </a>
         </Column>
       </div>

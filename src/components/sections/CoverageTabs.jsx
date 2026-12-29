@@ -37,10 +37,10 @@ export function CoverageTabs() {
             <button
               key={tab} ref={(el) => { tabs.current[i] = el }} type="button" role="tab" id={`${id}-tab-${i}`}
               aria-selected={on} aria-controls={`${id}-panel`} tabIndex={on ? 0 : -1} onClick={() => setActive(i)}
-              className={`relative flex min-h-16 flex-1 items-center gap-4 rounded-2xl border px-5 text-left font-display font-bold transition-colors duration-400 active:scale-[.985] lg:text-lg ${on ? 'border-board text-white' : 'border-mist bg-white text-board hover:border-pine'}`}
+              className={`relative flex min-h-16 flex-1 items-center gap-4 rounded-2xl border px-5 text-left font-display font-bold transition-colors duration-400 active:scale-[.985] lg:text-lg ${on ? 'border-navy text-white' : 'border-mist bg-white text-navy hover:border-steel'}`}
             >
-              {on && <motion.span layoutId="coverage" transition={{ duration: 0.5, ease }} className="absolute -inset-px rounded-2xl bg-board" />}
-              <Icon size={25} strokeWidth={1.6} className={`relative shrink-0 transition-colors ${on ? 'text-copper' : 'text-pine'}`} aria-hidden="true" />
+              {on && <motion.span layoutId="coverage" transition={{ duration: 0.5, ease }} className="absolute -inset-px rounded-2xl bg-navy" />}
+              <Icon size={25} strokeWidth={1.6} className={`relative shrink-0 transition-colors ${on ? 'text-gold' : 'text-steel'}`} aria-hidden="true" />
               <span className="relative">{tab}</span>
             </button>
           )
@@ -52,9 +52,9 @@ export function CoverageTabs() {
             <div className="p-7 sm:p-10">
               <h3 className="text-2xl leading-tight font-bold sm:text-[1.75rem]">{area.title}</h3>
               <p className="mt-4">{area.text}</p>
-              <p className="mt-7 font-semibold text-board">Work can include</p>
+              <p className="mt-7 font-semibold text-navy">Work can include</p>
               <ul className="mt-3 space-y-2.5">
-                {area.points.map((p) => <li key={p} className="flex gap-3"><Check size={20} className="mt-[3px] shrink-0 text-pine" aria-hidden="true" />{p}</li>)}
+                {area.points.map((p) => <li key={p} className="flex gap-3"><Check size={20} className="mt-[3px] shrink-0 text-steel" aria-hidden="true" />{p}</li>)}
               </ul>
             </div>
             <div className="relative min-h-60"><div className="absolute inset-0"><Photo image={area.image} sizes="(min-width: 768px) 420px, 100vw" /></div></div>

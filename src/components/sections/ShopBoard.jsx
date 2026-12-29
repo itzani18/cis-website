@@ -34,7 +34,7 @@ export function ShopBoard() {
       <motion.svg viewBox="0 0 400 400" fill="none" aria-hidden="true" className="absolute inset-0 h-full w-full" initial="hidden" animate="show">
         {pads.map(({ d, label }, i) => (
           <motion.path
-            key={label} d={d} stroke="#e2a23b" strokeWidth="3"
+            key={label} d={d} stroke="#d6b57a" strokeWidth="3"
             variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { duration: 0.9, delay: 0.5 + i * 0.12, ease } } }}
           />
         ))}
@@ -50,9 +50,9 @@ export function ShopBoard() {
       >
         <span aria-hidden="true" className="chip-glow absolute inset-0 rounded-card" />
         {/* chip legs */}
-        <span aria-hidden="true" className="absolute inset-x-[12%] -inset-y-2.5 bg-[repeating-linear-gradient(90deg,#9ccfb7_0_6px,transparent_6px_18px)] opacity-60" />
-        <span aria-hidden="true" className="absolute inset-y-[12%] -inset-x-2.5 bg-[repeating-linear-gradient(0deg,#9ccfb7_0_6px,transparent_6px_18px)] opacity-60" />
-        <p className="relative flex h-full flex-col items-center justify-center rounded-card bg-silk text-center text-board">
+        <span aria-hidden="true" className="absolute inset-x-[12%] -inset-y-2.5 bg-[repeating-linear-gradient(90deg,#a9c0e0_0_6px,transparent_6px_18px)] opacity-60" />
+        <span aria-hidden="true" className="absolute inset-y-[12%] -inset-x-2.5 bg-[repeating-linear-gradient(0deg,#a9c0e0_0_6px,transparent_6px_18px)] opacity-60" />
+        <p className="relative flex h-full flex-col items-center justify-center rounded-card bg-porcelain text-center text-navy">
           <span className="font-display text-[clamp(3.5rem,13vw,6.5rem)] leading-[0.9] font-extrabold tracking-[-0.06em] tabular-nums"><Counter to={yearsInBusiness()} /></span>
           <span className="mt-1 font-semibold">years</span>
           <span className="font-mono text-sm text-slate">since {company.established}</span>
@@ -66,7 +66,7 @@ export function ShopBoard() {
             initial={{ opacity: 0, x: i % 2 ? 40 : -40, y: i < 2 ? -24 : 24 }} animate={{ opacity: 1, x: 0, y: 0 }}
             transition={{ duration: 0.7, delay: 0.45 + i * 0.12, ease }}
           >
-            <Link to={to} className="flex h-16 flex-col justify-center rounded-card border border-white/25 bg-board-soft px-4 transition-colors hover:border-copper focus-visible:border-copper">
+            <Link to={to} className="flex h-16 flex-col justify-center rounded-card border border-white/25 bg-navy-soft px-4 transition-colors hover:border-gold focus-visible:border-gold">
               <span className="font-display text-lg leading-tight font-bold text-white">{label}</span>
               <span className="truncate text-[0.8125rem] text-white/70">{text}</span>
             </Link>

@@ -31,20 +31,20 @@ function Result({ form }) {
   const Icon = sent ? CircleCheck : Info
   return (
     <div ref={ref} tabIndex={-1} role="status" className="outline-none">
-      <Icon size={40} strokeWidth={1.5} className="text-pine" aria-hidden="true" />
+      <Icon size={40} strokeWidth={1.5} className="text-steel" aria-hidden="true" />
       <h3 className="mt-5 text-2xl font-bold">{copy[status].title}</h3>
       <p className="mt-3 max-w-[56ch]">{copy[status].text}</p>
       <dl className="mt-7 divide-y divide-mist border-y border-mist">
         {sent && (
           <div className="grid gap-x-6 py-3 sm:grid-cols-[180px_minmax(0,1fr)]">
             <dt className="text-slate">Enquiry number</dt>
-            <dd className="font-bold break-words text-board tabular-nums">{enquiryId}</dd>
+            <dd className="font-bold break-words text-navy tabular-nums">{enquiryId}</dd>
           </div>
         )}
         {payload.fields.map((f) => (
           <div key={f.key} className="grid gap-x-6 py-3 sm:grid-cols-[180px_minmax(0,1fr)]">
             <dt className="text-slate">{f.label}</dt>
-            <dd className="font-medium break-words whitespace-pre-line text-board">{f.value}</dd>
+            <dd className="font-medium break-words whitespace-pre-line text-navy">{f.value}</dd>
           </div>
         ))}
       </dl>

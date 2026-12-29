@@ -26,9 +26,9 @@ function Filter({ value, onChange }) {
         return (
           <button
             key={id} type="button" aria-pressed={on} onClick={() => onChange(id)}
-            className={`relative min-h-11 rounded-xl px-3 font-semibold transition-colors duration-300 active:scale-[.97] min-[400px]:px-4 sm:px-6 ${on ? 'text-white' : 'text-graphite hover:text-pine'}`}
+            className={`relative min-h-11 rounded-xl px-3 font-semibold transition-colors duration-300 active:scale-[.97] min-[400px]:px-4 sm:px-6 ${on ? 'text-white' : 'text-graphite hover:text-steel'}`}
           >
-            {on && <motion.span layoutId="filter" transition={{ duration: 0.45, ease }} className="absolute inset-0 rounded-xl bg-board" />}
+            {on && <motion.span layoutId="filter" transition={{ duration: 0.45, ease }} className="absolute inset-0 rounded-xl bg-navy" />}
             <span className="relative">{label}</span>
           </button>
         )

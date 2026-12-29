@@ -30,7 +30,7 @@ export default function Contact() {
         {methods.map(({ icon: Icon, title, detail, action, href }) => (
           <motion.li key={title} variants={fadeUp}>
             <div className="card flex h-full flex-col p-7">
-              <Icon size={28} strokeWidth={Icon === WhatsAppIcon ? undefined : 1.6} className="text-pine" aria-hidden="true" />
+              <Icon size={28} strokeWidth={Icon === WhatsAppIcon ? undefined : 1.6} className="text-steel" aria-hidden="true" />
               <h2 className="mt-6 text-lg font-bold">{title}</h2>
               <p className="mt-1">{detail}</p>
               <Button href={href} size="sm" arrow className="mt-6 self-start" variant="outline">{action}</Button>
