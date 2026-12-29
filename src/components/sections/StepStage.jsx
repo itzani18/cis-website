@@ -6,10 +6,10 @@ import { ease } from '../../lib/motion'
 import { Photo } from '../ui/Photo'
 
 const steps = [
-  { label: 'Supply', text: 'Computers, printers, servers and accessories', image: images.printer },
-  { label: 'Set up', text: 'Office IT infrastructure, planned together', image: images.office },
-  { label: 'Maintain', text: 'Annual maintenance and on-site support', image: images.serverAisle },
-  { label: 'Repair', text: 'Hardware fault finding and repair', image: images.repair },
+  { label: 'Supply', text: 'Computers, printers, servers and accessories', image: images.deskPrinter },
+  { label: 'Set up', text: 'Office IT infrastructure, planned together', image: images.cardFitting },
+  { label: 'Maintain', text: 'Annual maintenance and on-site support', image: images.rackCheck },
+  { label: 'Repair', text: 'Hardware fault finding and repair', image: images.laptopRepair },
 ]
 const DURATION = 6
 

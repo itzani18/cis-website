@@ -18,4 +18,12 @@ export const images = {
   circuit: photo('1518770660439-4636190af475', 'Macro view of components on a computer circuit board'),
   brightOffice: photo('1497215728101-856f4ea42174', 'Laptop on a long desk beside tall windows in a bright office'),
   desk: photo('1580894894513-541e068a3e2b', 'Desk seen from above with a laptop and two monitors in use'),
+  cardFitting: photo('1604754742629-3e5728249d73', 'Technician fitting a graphics card into a desktop computer'),
+  benchRepair: photo('1626501244050-ad05a356bb27', 'Repairer at a workbench testing computer parts'),
+  laptopRepair: photo('1654593114209-d915f46be333', 'Hands repairing an opened laptop with fine tools'),
+  serverRepair: photo('1753964724380-2c5ae02512a8', 'Technician repairing a server under a work lamp'),
+  openTower: photo('1591238372338-22d30c883a86', 'Desktop computer tower opened on a table'),
+  deskPrinter: photo('1612815154858-60aa4c59eaa6', 'All-in-one printer on a table'),
+  rackCheck: photo('1785682117394-4c8d27afc12a', 'Technician checking a server rack with a handheld tester'),
+  rackHands: photo('1783419231367-89bd75443ad7', 'Hand adjusting equipment in a server rack'),
 }

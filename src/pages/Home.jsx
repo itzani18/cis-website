@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, Phone } from 'lucide-react'
 import { Page } from '../components/layout/Page'
+import { PhotoStrip } from '../components/sections/PhotoStrip'
 import { CtaBand } from '../components/sections/CtaBand'
 import { ServiceExplorer } from '../components/sections/ServiceExplorer'
 import { ShopBoard } from '../components/sections/ShopBoard'
@@ -246,6 +247,7 @@ export default function Home() {
       </section>
       <AmcHighlight />
       <ProductsPreview />
+      <PhotoStrip />
       <WhyCis />
       <StoreVisit />
       <div className="bg-white">

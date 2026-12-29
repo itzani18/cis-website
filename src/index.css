@@ -175,6 +175,18 @@
   }
 }
 
+/* Photo strip: scrolls by itself, or by hand when less motion is asked for. */
+.strip { overflow-x: auto; }
+.strip-track { display: flex; width: max-content; }
+.strip-copy { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .strip { overflow: hidden; }
+  .strip-copy { display: flex; }
+  .strip-track { animation: strip 60s linear infinite; }
+  .strip:hover .strip-track { animation-play-state: paused; }
+}
+@keyframes strip { to { transform: translateX(-50%); } }
+
 /* Depth for the dark bands: sapphire light from one side, a trace of gold from the other. */
 .on-dark.bg-navy {
   background-image:
