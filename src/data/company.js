@@ -19,11 +19,10 @@ export const company = {
   ],
 }
 
-const mapQuery = encodeURIComponent(
-  'RDA Bhakt Mata Karma Complex, Opposite Sai Baba Nursing Home, New Rajendra Nagar, Raipur, Chhattisgarh 492001',
-)
-export const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&z=16&output=embed`
-export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`
+// The RDA Complex pin chosen by the business on Google Maps.
+const mapPin = '21.2253757,81.6580507'
+export const mapEmbedUrl = `https://www.google.com/maps?q=${mapPin}&z=17&output=embed`
+export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapPin}`
 
 /** Derived from the verified founding year, so it never goes stale. */
 export const yearsInBusiness = () => new Date().getFullYear() - company.established
