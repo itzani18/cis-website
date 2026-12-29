@@ -8,12 +8,13 @@ import { ShopBoard } from '../components/sections/ShopBoard'
 import { StoreVisit } from '../components/sections/StoreVisit'
 import { Button, TextLink } from '../components/ui/Button'
 import { Photo } from '../components/ui/Photo'
-import { Reveal, RevealGroup, RevealItem } from '../components/ui/Reveal'
+import { DrawLine, Reveal, RevealGroup, RevealItem, Words } from '../components/ui/Reveal'
+import { Counter } from '../components/ui/Counter'
 import { WhatsAppIcon } from '../components/ui/WhatsAppIcon'
 import { company, yearsInBusiness } from '../data/company'
 import { hardware } from '../data/catalogue'
 import { whatsappUrl } from '../lib/links'
-import { fadeUp, stagger } from '../lib/motion'
+import { ease, fadeUp, inView, stagger } from '../lib/motion'
 
 const audiences = ['Corporate offices and private companies', 'Government departments and institutions', 'Small businesses and local shops', 'Individual customers']
 
@@ -31,9 +32,18 @@ function YearRuler() {
   const years = Array.from({ length: yearsInBusiness() + 1 }, (_, i) => company.established + i)
   return (
     <div aria-hidden="true" className="shell pb-8">
-      <div className="flex h-6 items-end justify-between border-b border-white/30">
-        {years.map((y, i) => <span key={y} className={`w-px ${i === 0 || i === years.length - 1 ? 'h-6 bg-copper' : 'h-2.5 bg-white/40'}`} />)}
-      </div>
+      <motion.div {...inView} variants={stagger(0.07, 0.3)} className="relative flex h-6 items-end justify-between border-b border-white/30">
+        {years.map((y, i) => (
+          <motion.span
+            key={y} className={`w-px origin-bottom ${i === 0 || i === years.length - 1 ? 'h-6 bg-copper' : 'h-2.5 bg-white/40'}`}
+            variants={{ hidden: { scaleY: 0 }, show: { scaleY: 1 } }}
+          />
+        ))}
+        <motion.span
+          className="absolute -bottom-px left-0 h-0.5 w-full origin-left bg-copper"
+          variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 1.6, delay: 0.3, ease } } }}
+        />
+      </motion.div>
       <div className="mt-2 flex justify-between font-mono text-sm text-white/75">
         <span>{years[0]}</span>
         <span>{years.at(-1)}</span>
@@ -47,8 +57,8 @@ function Hero() {
     <section className="on-dark overflow-hidden bg-board pt-24 lg:pt-32">
       <div className="shell grid items-center gap-x-16 gap-y-12 pt-6 pb-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:pb-16">
         <motion.div variants={stagger(0.09, 0.1)} initial="hidden" animate="show">
-          <motion.h1 variants={fadeUp} className="font-display text-[clamp(2.75rem,1.2rem+5.2vw,5.25rem)] leading-[1.02] font-extrabold tracking-[-0.045em] text-white">
-            <span className="text-copper">{yearsInBusiness()} years</span> of keeping Raipur’s computers and printers working
+          <motion.h1 variants={stagger(0.06)} className="font-display text-[clamp(2.75rem,1.2rem+5.2vw,5.25rem)] leading-[1.02] font-extrabold tracking-[-0.045em] text-white">
+            <Words text={`${yearsInBusiness()} years`} className="text-copper" /><Words text="of keeping Raipur’s computers and printers working" />
           </motion.h1>
           <motion.p variants={fadeUp} className="lead mt-6 max-w-[48ch] text-white/85">
             One shop to buy it, set it up, repair it and maintain it. Choudhary Infocom Solution, New Rajendra Nagar, since {company.established}.
@@ -73,13 +83,14 @@ function Hero() {
 function Audiences() {
   return (
     <section aria-label="Who we work with" className="border-b border-mist bg-white">
-      <ul className="shell grid sm:grid-cols-2 lg:grid-cols-4">
+      <RevealGroup as="ul" step={0.14} className="shell grid sm:grid-cols-2 lg:grid-cols-4">
         {audiences.map((label) => (
-          <li key={label} className="border-mist py-6 font-display text-lg leading-snug font-bold text-board max-lg:border-b max-lg:last:border-0 lg:border-l lg:px-6 lg:first:border-0 lg:first:pl-0">
+          <RevealItem as="li" key={label} className="relative border-mist py-6 font-display text-lg leading-snug font-bold text-board max-lg:border-b max-lg:last:border-0 lg:border-l lg:px-6 lg:first:border-0 lg:first:pl-0">
+            <DrawLine className="top-0 h-[3px] bg-copper" />
             {label}
-          </li>
+          </RevealItem>
         ))}
-      </ul>
+      </RevealGroup>
     </section>
   )
 }
@@ -87,7 +98,7 @@ function Audiences() {
 function Intro() {
   const facts = [
     ['Established', String(company.established)],
-    ['In business', `${yearsInBusiness()} years`],
+    ['In business', <><Counter to={yearsInBusiness()} /> years</>],
     ['Store', 'Shop No. 29, ground floor, RDA Bhakt Mata Karma Complex'],
     ['AMC client references', 'HUDCO and CSEB'],
   ]
@@ -104,17 +115,19 @@ function Intro() {
           </RevealItem>
           <RevealItem className="mt-6"><TextLink to="/about">Read about CIS</TextLink></RevealItem>
         </RevealGroup>
-        <Reveal>
-          <dl className="border-t-2 border-board">
+        <RevealGroup step={0.14}>
+          <dl className="relative pt-0.5">
+            <DrawLine className="top-0 h-0.5 bg-board" />
             {facts.map(([term, value]) => (
-              <div key={term} className="grid gap-x-6 gap-y-1 border-b border-mist py-5 sm:grid-cols-[180px_minmax(0,1fr)]">
+              <RevealItem key={term} className="relative grid gap-x-6 gap-y-1 py-5 sm:grid-cols-[180px_minmax(0,1fr)]">
                 <dt className="text-slate">{term}</dt>
                 <dd className="font-display text-xl leading-snug font-bold text-board tabular-nums">{value}</dd>
-              </div>
+                <DrawLine className="bottom-0 h-px bg-mist" />
+              </RevealItem>
             ))}
           </dl>
-          <p className="mt-3 text-sm text-slate">HUDCO and CSEB are named as client references only and do not indicate a partnership or endorsement.</p>
-        </Reveal>
+          <RevealItem as="p" className="mt-3 text-sm text-slate">HUDCO and CSEB are named as client references only and do not indicate a partnership or endorsement.</RevealItem>
+        </RevealGroup>
       </div>
     </section>
   )
@@ -134,9 +147,15 @@ function AmcHighlight() {
             <Button to="/amc-it-solutions" variant="outline">See what is covered</Button>
           </RevealItem>
         </RevealGroup>
-        <RevealGroup as="ul" className="self-center">
+        <RevealGroup as="ul" step={0.15} className="self-center overflow-x-clip">
           {covered.map((item) => (
-            <RevealItem as="li" key={item} className="border-b border-board/30 py-4 font-display text-2xl font-bold text-board first:border-t">{item}</RevealItem>
+            <motion.li
+              key={item} className="relative py-4 font-display text-2xl font-bold text-board"
+              variants={{ hidden: { opacity: 0, x: 80 }, show: { opacity: 1, x: 0, transition: { duration: 0.8, ease } } }}
+            >
+              {item}
+              <DrawLine className="bottom-0 h-px bg-board/40" />
+            </motion.li>
           ))}
         </RevealGroup>
       </div>
@@ -156,8 +175,8 @@ function ProductsPreview() {
           {hardware.map(({ id, title, text, image }) => (
             <RevealItem as="li" key={id} className="border-b border-mist">
               <Link to={`/products-services#${id}`} className="group grid grid-cols-[88px_minmax(0,1fr)_auto] items-center gap-x-5 py-5 transition-colors hover:bg-silk sm:grid-cols-[132px_minmax(0,1fr)_auto] sm:gap-x-8">
-                <span className="block aspect-[4/3] overflow-hidden rounded-card"><Photo image={{ ...image, alt: '' }} sizes="132px" /></span>
-                <span className="grid gap-x-8 gap-y-1 md:grid-cols-2 md:items-center">
+                <span className="block aspect-[4/3] overflow-hidden rounded-card"><Photo image={{ ...image, alt: '' }} sizes="132px" className="transition-transform duration-700 ease-out-soft group-hover:scale-115" /></span>
+                <span className="grid gap-x-8 gap-y-1 transition-transform duration-500 ease-out-soft group-hover:translate-x-2 md:grid-cols-2 md:items-center">
                   <h3 className="text-lg leading-snug font-bold sm:text-xl">{title}</h3>
                   <span className="max-md:hidden">{text}</span>
                 </span>
@@ -181,8 +200,9 @@ function WhyCis() {
         </Reveal>
         <RevealGroup as="ul" className="grid gap-px overflow-hidden rounded-card border border-mist bg-mist md:grid-cols-2">
           {reasons.map(({ title, text }) => (
-            <RevealItem as="li" key={title} className="bg-white p-7 sm:p-10">
-              <span aria-hidden="true" className="mb-6 block size-3 rounded-full bg-copper ring-4 ring-copper/25" />
+            <RevealItem as="li" key={title} className="group relative bg-white p-7 transition-colors duration-500 hover:bg-silk sm:p-10">
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-copper transition-transform duration-500 ease-out-soft group-hover:scale-x-100" />
+              <span aria-hidden="true" className="mb-6 block size-3 rounded-full bg-copper ring-4 ring-copper/25 transition-[box-shadow] duration-500 group-hover:ring-8" />
               <h3 className="text-xl font-bold">{title}</h3>
               <p className="mt-2 max-w-[48ch]">{text}</p>
             </RevealItem>
