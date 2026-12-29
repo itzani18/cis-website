@@ -22,7 +22,7 @@ export function Field({ as: Tag = 'input', id, label, required, optional, error,
   const Control = options ? 'select' : Tag
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-2 block font-medium text-navy">
+      <label htmlFor={id} className="mb-2 block font-medium text-board">
         {label}{optional && <span className="font-normal text-slate"> (optional)</span>}
       </label>
       <Control

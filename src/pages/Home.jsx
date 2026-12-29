@@ -1,99 +1,143 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, Building2, Handshake, Landmark, MapPinCheck, Phone, Store, UserRound } from 'lucide-react'
+import { ArrowRight, Phone } from 'lucide-react'
 import { Page } from '../components/layout/Page'
 import { CtaBand } from '../components/sections/CtaBand'
-import { HeroStage } from '../components/sections/HeroStage'
 import { ServiceExplorer } from '../components/sections/ServiceExplorer'
-import { CardTrace } from '../components/brand/Trace'
+import { ShopBoard } from '../components/sections/ShopBoard'
+import { StoreVisit } from '../components/sections/StoreVisit'
 import { Button, TextLink } from '../components/ui/Button'
-import { Counter } from '../components/ui/Counter'
 import { Photo } from '../components/ui/Photo'
 import { Reveal, RevealGroup, RevealItem } from '../components/ui/Reveal'
+import { WhatsAppIcon } from '../components/ui/WhatsAppIcon'
 import { company, yearsInBusiness } from '../data/company'
 import { hardware } from '../data/catalogue'
-import { images } from '../data/images'
-import { ease, fadeUp, stagger } from '../lib/motion'
+import { whatsappUrl } from '../lib/links'
+import { fadeUp, stagger } from '../lib/motion'
 
-const headline = ['Technology', 'That Keeps', 'Your Business', 'Moving.']
+const audiences = ['Corporate offices and private companies', 'Government departments and institutions', 'Small businesses and local shops', 'Individual customers']
 
-const audiences = [
-  { icon: Building2, label: 'Corporate offices and private companies' },
-  { icon: Landmark, label: 'Government departments and institutions' },
-  { icon: Store, label: 'Small businesses and local shops' },
-  { icon: UserRound, label: 'Individual customers' },
-]
+const covered = ['Desktops and laptops', 'Printers and scanners', 'Servers and workstations', 'Networking devices']
 
 const reasons = [
-  { icon: Handshake, title: 'One company for supply and support', text: 'Buy the equipment, have it set up and keep it maintained without passing between different vendors.' },
-  { icon: MapPinCheck, title: 'Support that comes to you', text: 'Technical help is available at your premises as well as at the store.' },
-  { icon: Store, title: 'A store you can walk into', text: 'Visit us in New Rajendra Nagar to discuss what you need in person.' },
-  { icon: Building2, title: 'Work of every size', text: 'From one printer for a shop to equipment for a full office or a government department.' },
+  { title: 'One company for supply and support', text: 'Buy the equipment, have it set up and keep it maintained without passing between different vendors.' },
+  { title: 'Support that comes to you', text: 'Technical help is available at your premises as well as at the store.' },
+  { title: 'A store you can walk into', text: 'Visit us in New Rajendra Nagar to discuss what you need in person.' },
+  { title: 'Work of every size', text: 'From one printer for a shop to equipment for a full office or a government department.' },
 ]
+
+/** One tick for each year from the founding year to today. */
+function YearRuler() {
+  const years = Array.from({ length: yearsInBusiness() + 1 }, (_, i) => company.established + i)
+  return (
+    <div aria-hidden="true" className="shell pb-8">
+      <div className="flex h-6 items-end justify-between border-b border-white/30">
+        {years.map((y, i) => <span key={y} className={`w-px ${i === 0 || i === years.length - 1 ? 'h-6 bg-copper' : 'h-2.5 bg-white/40'}`} />)}
+      </div>
+      <div className="mt-2 flex justify-between font-mono text-sm text-white/75">
+        <span>{years[0]}</span>
+        <span>{years.at(-1)}</span>
+      </div>
+    </div>
+  )
+}
 
 function Hero() {
   return (
-    <section className="shell pt-28 pb-16 lg:pt-32 lg:pb-20">
-      <div className="grid items-center gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]">
+    <section className="on-dark overflow-hidden bg-board pt-24 lg:pt-32">
+      <div className="shell grid items-center gap-x-16 gap-y-12 pt-6 pb-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:pb-16">
         <motion.div variants={stagger(0.09, 0.1)} initial="hidden" animate="show">
-          <h1 className="h-display" aria-label={headline.join(' ')}>
-            {headline.map((line) => (
-              <span key={line} aria-hidden="true" className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
-                <motion.span className="block" variants={{ hidden: { y: '115%' }, show: { y: 0, transition: { duration: 0.9, ease } } }}>{line}</motion.span>
-              </span>
-            ))}
-          </h1>
-          <motion.p variants={fadeUp} className="lead mt-6 max-w-[46ch]">
-            Choudhary Infocom Solution supplies IT hardware, sets up office infrastructure and provides technical support for businesses, institutions and individuals in Raipur.
+          <motion.h1 variants={fadeUp} className="font-display text-[clamp(2.75rem,1.2rem+5.2vw,5.25rem)] leading-[1.02] font-extrabold tracking-[-0.045em] text-white">
+            <span className="text-copper">{yearsInBusiness()} years</span> of keeping Raipur’s computers and printers working
+          </motion.h1>
+          <motion.p variants={fadeUp} className="lead mt-6 max-w-[48ch] text-white/85">
+            One shop to buy it, set it up, repair it and maintain it. Choudhary Infocom Solution, New Rajendra Nagar, since {company.established}.
           </motion.p>
           <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-3">
-            <Button to="/products-services" arrow>Explore Our Solutions</Button>
-            <Button to="/contact" variant="outline">Contact Our Team</Button>
+            <Button to="/contact#enquiry" variant="light" arrow>Get a quotation</Button>
+            <Button href={company.phoneHref} variant="ghost" icon={Phone}>Call the store</Button>
           </motion.div>
+          <motion.p variants={fadeUp} className="mt-4">
+            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="link text-white/85 hover:text-white">
+              <WhatsAppIcon size={18} aria-hidden="true" />Or message us on WhatsApp
+            </a>
+          </motion.p>
         </motion.div>
-        <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.25, ease }}>
-          <HeroStage />
-        </motion.div>
+        <ShopBoard />
       </div>
+      <YearRuler />
     </section>
   )
 }
 
 function Audiences() {
   return (
-    <section aria-label="Who we work with" className="border-y border-mist bg-white">
-      <RevealGroup as="ul" className="shell grid gap-x-8 gap-y-5 py-9 sm:grid-cols-2 lg:grid-cols-4">
-        {audiences.map(({ icon: Icon, label }) => (
-          <RevealItem as="li" key={label} className="flex items-center gap-4 font-medium text-navy">
-            <Icon size={28} strokeWidth={1.5} className="shrink-0 text-steel" aria-hidden="true" />
-            <span className="leading-snug">{label}</span>
-          </RevealItem>
+    <section aria-label="Who we work with" className="border-b border-mist bg-white">
+      <ul className="shell grid sm:grid-cols-2 lg:grid-cols-4">
+        {audiences.map((label) => (
+          <li key={label} className="border-mist py-6 font-display text-lg leading-snug font-bold text-board max-lg:border-b max-lg:last:border-0 lg:border-l lg:px-6 lg:first:border-0 lg:first:pl-0">
+            {label}
+          </li>
         ))}
-      </RevealGroup>
+      </ul>
     </section>
   )
 }
 
 function Intro() {
+  const facts = [
+    ['Established', String(company.established)],
+    ['In business', `${yearsInBusiness()} years`],
+    ['Store', 'Shop No. 29, ground floor, RDA Bhakt Mata Karma Complex'],
+    ['AMC client references', 'HUDCO and CSEB'],
+  ]
   return (
-    <section className="section bg-white">
-      <div className="shell grid items-center gap-x-16 gap-y-12 lg:grid-cols-2">
-        <Reveal className="relative">
-          <div className="aspect-[5/4] overflow-hidden rounded-panel"><Photo image={images.brightOffice} sizes="(min-width: 1024px) 600px, 100vw" /></div>
-          <div className="absolute right-4 -bottom-8 rounded-card bg-navy px-7 py-5 text-white shadow-lift sm:right-8">
-            <p className="font-display text-5xl leading-none font-bold tracking-tight"><Counter to={yearsInBusiness()} /></p>
-            <p className="mt-2 text-white/85">years in business, since {company.established}</p>
-          </div>
-        </Reveal>
-        <RevealGroup className="pt-6 lg:pt-0">
-          <RevealItem as="h2" className="h-section">A Raipur company for the whole life of your IT equipment</RevealItem>
-          <RevealItem as="p" className="lead mt-6 max-w-[58ch]">
+    <section className="section">
+      <div className="shell grid gap-x-16 gap-y-12 lg:grid-cols-2">
+        <RevealGroup>
+          <RevealItem as="h2" className="h-section max-w-[18ch]">Find us opposite Sai Baba Nursing Home</RevealItem>
+          <RevealItem as="p" className="lead mt-6 max-w-[54ch]">
             CIS was established in {company.established}. We sell computers, printers, servers and accessories, and we look after them with repairs, on-site support and annual maintenance contracts.
           </RevealItem>
-          <RevealItem as="p" className="mt-4 max-w-[58ch]">
+          <RevealItem as="p" className="mt-4 max-w-[54ch]">
             Visit the store, ask for a technician at your premises, or request a quotation for supply and maintenance.
           </RevealItem>
           <RevealItem className="mt-6"><TextLink to="/about">Read about CIS</TextLink></RevealItem>
+        </RevealGroup>
+        <Reveal>
+          <dl className="border-t-2 border-board">
+            {facts.map(([term, value]) => (
+              <div key={term} className="grid gap-x-6 gap-y-1 border-b border-mist py-5 sm:grid-cols-[180px_minmax(0,1fr)]">
+                <dt className="text-slate">{term}</dt>
+                <dd className="font-display text-xl leading-snug font-bold text-board tabular-nums">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-sm text-slate">HUDCO and CSEB are named as client references only and do not indicate a partnership or endorsement.</p>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+function AmcHighlight() {
+  return (
+    <section className="section bg-copper">
+      <div className="shell grid gap-x-16 gap-y-10 lg:grid-cols-2">
+        <RevealGroup>
+          <RevealItem as="h2" className="h-section">Annual maintenance, agreed once and planned for the year</RevealItem>
+          <RevealItem as="p" className="lead mt-5 max-w-[52ch] text-board">
+            An AMC brings your equipment under one maintenance agreement, with preventive care and breakdown support.
+          </RevealItem>
+          <RevealItem className="mt-8 flex flex-wrap gap-3">
+            <Button to="/amc-it-solutions#quote" arrow>Request an AMC quotation</Button>
+            <Button to="/amc-it-solutions" variant="outline">See what is covered</Button>
+          </RevealItem>
+        </RevealGroup>
+        <RevealGroup as="ul" className="self-center">
+          {covered.map((item) => (
+            <RevealItem as="li" key={item} className="border-b border-board/30 py-4 font-display text-2xl font-bold text-board first:border-t">{item}</RevealItem>
+          ))}
         </RevealGroup>
       </div>
     </section>
@@ -101,24 +145,23 @@ function Intro() {
 }
 
 function ProductsPreview() {
-  const spans = ['lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2', 'sm:col-span-2 lg:col-span-2']
   return (
-    <section className="section">
+    <section className="section bg-white">
       <div className="shell">
-        <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-          <h2 className="h-section max-w-[17ch]">Hardware for desks, offices and server rooms</h2>
+        <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+          <h2 className="h-section max-w-[18ch]">Hardware for desks, offices and server rooms</h2>
           <TextLink to="/products-services">See all products and services</TextLink>
         </Reveal>
-        <RevealGroup as="ul" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
-          {hardware.map(({ id, title, image }, i) => (
-            <RevealItem as="li" key={id} className={spans[i]}>
-              <Link to={`/products-services#${id}`} className="card group block h-full">
-                <div className={`zoom overflow-hidden ${i < 2 ? 'h-60 lg:h-72' : 'h-52'}`}><Photo image={{ ...image, alt: '' }} sizes="(min-width: 1024px) 620px, 100vw" /></div>
-                <div className="flex items-center justify-between gap-4 px-6 pt-5 pb-7">
-                  <h3 className="text-lg leading-snug font-bold">{title}</h3>
-                  <ArrowRight size={20} className="shrink-0 text-steel transition-transform duration-400 ease-out-soft group-hover:translate-x-1.5" aria-hidden="true" />
-                </div>
-                <CardTrace />
+        <RevealGroup as="ul" className="border-t-2 border-board">
+          {hardware.map(({ id, title, text, image }) => (
+            <RevealItem as="li" key={id} className="border-b border-mist">
+              <Link to={`/products-services#${id}`} className="group grid grid-cols-[88px_minmax(0,1fr)_auto] items-center gap-x-5 py-5 transition-colors hover:bg-silk sm:grid-cols-[132px_minmax(0,1fr)_auto] sm:gap-x-8">
+                <span className="block aspect-[4/3] overflow-hidden rounded-card"><Photo image={{ ...image, alt: '' }} sizes="132px" /></span>
+                <span className="grid gap-x-8 gap-y-1 md:grid-cols-2 md:items-center">
+                  <h3 className="text-lg leading-snug font-bold sm:text-xl">{title}</h3>
+                  <span className="max-md:hidden">{text}</span>
+                </span>
+                <ArrowRight size={22} className="mr-2 text-pine transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
             </RevealItem>
           ))}
@@ -130,23 +173,18 @@ function ProductsPreview() {
 
 function WhyCis() {
   return (
-    <section className="section bg-white">
-      <div className="shell grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
-        <Reveal className="lg:sticky lg:top-32 lg:self-start">
+    <section className="section">
+      <div className="shell">
+        <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
           <h2 className="h-section">Why choose CIS</h2>
-          <p className="lead mt-5 max-w-[38ch]">Equipment only helps when it works. We stay involved after the sale.</p>
-          <Button to="/contact" variant="outline" arrow className="mt-8">Contact Our Team</Button>
+          <p className="lead max-w-[40ch]">Equipment only helps when it works. We stay involved after the sale.</p>
         </Reveal>
-        <RevealGroup as="ul" step={0.12}>
-          {reasons.map(({ icon: Icon, title, text }) => (
-            <RevealItem as="li" key={title} className="group grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 border-b border-mist py-8 first:pt-0 last:border-0 last:pb-0">
-              <span className="grid size-14 place-items-center rounded-2xl bg-porcelain text-steel transition-colors duration-500 group-hover:bg-navy group-hover:text-gold">
-                <Icon size={26} strokeWidth={1.5} aria-hidden="true" />
-              </span>
-              <div>
-                <h3 className="text-xl font-bold">{title}</h3>
-                <p className="mt-2 max-w-[56ch]">{text}</p>
-              </div>
+        <RevealGroup as="ul" className="grid gap-px overflow-hidden rounded-card border border-mist bg-mist md:grid-cols-2">
+          {reasons.map(({ title, text }) => (
+            <RevealItem as="li" key={title} className="bg-white p-7 sm:p-10">
+              <span aria-hidden="true" className="mb-6 block size-3 rounded-full bg-copper ring-4 ring-copper/25" />
+              <h3 className="text-xl font-bold">{title}</h3>
+              <p className="mt-2 max-w-[48ch]">{text}</p>
             </RevealItem>
           ))}
         </RevealGroup>
@@ -155,38 +193,16 @@ function WhyCis() {
   )
 }
 
-function AmcHighlight() {
-  return (
-    <section className="on-dark relative overflow-hidden bg-navy">
-      <div className="relative grid lg:grid-cols-2">
-        <div className="shell section lg:mr-0 lg:max-w-[652px] lg:pr-16">
-          <RevealGroup>
-            <RevealItem as="h2" className="h-section text-white">Annual maintenance, agreed once and planned for the year</RevealItem>
-            <RevealItem as="p" className="lead mt-5 text-white/85">
-              An AMC brings your desktops, laptops, printers, servers and networking under one maintenance agreement, with preventive care and breakdown support.
-            </RevealItem>
-            <RevealItem className="mt-8 flex flex-wrap gap-3">
-              <Button to="/amc-it-solutions#quote" variant="light" arrow>Request an AMC quotation</Button>
-              <Button to="/amc-it-solutions" variant="ghost">See what is covered</Button>
-            </RevealItem>
-          </RevealGroup>
-        </div>
-        <div className="relative h-72 sm:h-96 lg:h-auto"><div className="absolute inset-0"><Photo image={images.network} sizes="(min-width: 1024px) 50vw, 100vw" /></div></div>
-      </div>
-    </section>
-  )
-}
-
 export default function Home() {
   return (
-    <Page title="IT Hardware, Support and AMC in Raipur" description="Choudhary Infocom Solution (CIS) supplies IT hardware and provides repair, on-site technical support and annual maintenance contracts in Raipur, Chhattisgarh. Established 2012.">
+    <Page title="IT Hardware, Support and AMC in Raipur" description={`Choudhary Infocom Solution (CIS): ${yearsInBusiness()} years of IT hardware supply, repair, on-site support and annual maintenance contracts in Raipur. Established ${company.established}.`}>
       <Hero />
       <Audiences />
       <Intro />
-      <section className="section">
+      <section className="section bg-white">
         <div className="shell">
           <Reveal className="mb-12 grid items-end gap-x-12 gap-y-4 lg:grid-cols-2">
-            <h2 className="h-section max-w-[16ch]">Services that keep equipment working</h2>
+            <h2 className="h-section max-w-[18ch]">Bring the machine in, or we come to you</h2>
             <p className="lead max-w-[48ch] lg:justify-self-end">Choose a single repair, a visit to your office, or ongoing care for everything you use.</p>
           </Reveal>
           <ServiceExplorer />
@@ -195,8 +211,9 @@ export default function Home() {
       <AmcHighlight />
       <ProductsPreview />
       <WhyCis />
+      <StoreVisit />
       <div className="bg-white">
-        <CtaBand title="Tell us what your business needs" text="Share your requirement for hardware, support or maintenance, and talk it through with CIS.">
+        <CtaBand title="Something stopped working?" text="Tell us what you need in hardware, support or maintenance, and talk it through with CIS.">
           <Button to="/contact#enquiry" variant="light" arrow>Make an enquiry</Button>
           <Button href={company.phoneHref} variant="ghost" icon={Phone}>{company.phoneDisplay}</Button>
         </CtaBand>

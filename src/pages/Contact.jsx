@@ -1,14 +1,15 @@
 import { motion } from 'framer-motion'
-import { MapPin, Navigation, Phone } from 'lucide-react'
+import { MapPin, Phone } from 'lucide-react'
 import { Page } from '../components/layout/Page'
 import { CtaBand } from '../components/sections/CtaBand'
 import { EnquiryForm } from '../components/sections/EnquiryForm'
 import { PageIntro } from '../components/sections/PageIntro'
+import { StoreVisit } from '../components/sections/StoreVisit'
 import { CardTrace } from '../components/brand/Trace'
 import { Button } from '../components/ui/Button'
 import { Reveal } from '../components/ui/Reveal'
 import { WhatsAppIcon } from '../components/ui/WhatsAppIcon'
-import { company, directionsUrl, mapEmbedUrl } from '../data/company'
+import { company, directionsUrl } from '../data/company'
 import { whatsappUrl } from '../lib/links'
 import { fadeUp, stagger } from '../lib/motion'
 
@@ -29,7 +30,7 @@ export default function Contact() {
         {methods.map(({ icon: Icon, title, detail, action, href }) => (
           <motion.li key={title} variants={fadeUp}>
             <div className="card flex h-full flex-col p-7">
-              <Icon size={28} strokeWidth={Icon === WhatsAppIcon ? undefined : 1.6} className="text-steel" aria-hidden="true" />
+              <Icon size={28} strokeWidth={Icon === WhatsAppIcon ? undefined : 1.6} className="text-pine" aria-hidden="true" />
               <h2 className="mt-6 text-lg font-bold">{title}</h2>
               <p className="mt-1">{detail}</p>
               <Button href={href} size="sm" arrow className="mt-6 self-start" variant="outline">{action}</Button>
@@ -49,24 +50,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <section aria-labelledby="visit" className="bg-white py-[clamp(72px,9vw,128px)]">
-        <Reveal className="shell">
-          <div className="grid overflow-hidden rounded-panel border border-mist lg:grid-cols-[minmax(0,.75fr)_minmax(0,1.25fr)]">
-            <div className="on-dark bg-navy p-8 text-white/85 sm:p-12">
-              <h2 id="visit" className="text-3xl font-bold text-white">Visit the store</h2>
-              <address className="lead mt-6 not-italic">{company.addressLines.map((l) => <span key={l} className="block">{l}</span>)}</address>
-              <p className="mt-6">Please call before you travel to check that the store is open.</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button href={directionsUrl} variant="light" icon={Navigation}>Get directions</Button>
-                <Button href={company.phoneHref} variant="ghost" icon={Phone}>Call</Button>
-              </div>
-            </div>
-            <div className="relative min-h-[380px] bg-mist lg:min-h-[500px]">
-              <iframe title="Map showing the Choudhary Infocom Solution store address in New Rajendra Nagar, Raipur" src={mapEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen className="absolute inset-0 h-full w-full border-0" />
-            </div>
-          </div>
-        </Reveal>
-      </section>
+      <StoreVisit />
 
       <div className="bg-white">
         <CtaBand title="Equipping or maintaining an office?" text="For annual maintenance across several devices, request a quotation with your equipment numbers.">

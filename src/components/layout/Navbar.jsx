@@ -10,7 +10,7 @@ import { Button } from '../ui/Button'
 import { WhatsAppIcon } from '../ui/WhatsAppIcon'
 
 /** Routes whose hero is navy, so the transparent bar needs light text. */
-const darkHeroes = ['/amc-it-solutions']
+const darkHeroes = ['/', '/amc-it-solutions']
 
 export function Navbar() {
   const { pathname } = useLocation()
@@ -54,7 +54,7 @@ export function Navbar() {
     <header
       ref={header}
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-500 ${light ? 'on-dark' : ''} ${
-        open ? 'bg-white' : solid ? 'bg-white/92 shadow-[0_1px_0_#e6eaf0,0_12px_32px_-20px_rgb(20_38_61/.35)] backdrop-blur-md' : 'bg-transparent'
+        open ? 'bg-white' : solid ? 'bg-white/92 shadow-[0_1px_0_#e1e7e1,0_12px_32px_-20px_rgb(14_42_32/.35)] backdrop-blur-md' : 'bg-transparent'
       }`}
     >
       <div className={`shell flex items-center justify-between gap-6 transition-[height] duration-500 ease-out-soft ${solid ? 'h-[72px]' : 'h-20 lg:h-24'}`}>
@@ -66,14 +66,14 @@ export function Navbar() {
           <ul className="flex items-center gap-1">
             {navigation.map(({ to, label }) => (
               <li key={to}>
-                <NavLink to={to} end={to === '/'} className={`group relative flex min-h-11 items-center px-3.5 text-[0.9375rem] font-medium transition-colors duration-300 ${light ? 'text-white/80 hover:text-white aria-[current=page]:text-white' : 'text-graphite/85 hover:text-navy aria-[current=page]:text-navy'}`}>
+                <NavLink to={to} end={to === '/'} className={`group relative flex min-h-11 items-center px-3.5 text-[0.9375rem] font-medium transition-colors duration-300 ${light ? 'text-white/80 hover:text-white aria-[current=page]:text-white' : 'text-graphite/85 hover:text-board aria-[current=page]:text-board'}`}>
                   {({ isActive }) => (
                     <>
                       {label}
                       {isActive ? (
-                        <motion.span layoutId="nav-active" transition={{ duration: 0.5, ease }} className="absolute inset-x-3.5 bottom-1 h-0.5 rounded-full bg-gold" />
+                        <motion.span layoutId="nav-active" transition={{ duration: 0.5, ease }} className="absolute inset-x-3.5 bottom-1 h-0.5 rounded-full bg-copper" />
                       ) : (
-                        <span className={`absolute inset-x-3.5 bottom-1 h-0.5 origin-left scale-x-0 rounded-full transition-transform duration-400 ease-out-soft group-hover:scale-x-100 ${light ? 'bg-white/50' : 'bg-steel/50'}`} />
+                        <span className={`absolute inset-x-3.5 bottom-1 h-0.5 origin-left scale-x-0 rounded-full transition-transform duration-400 ease-out-soft group-hover:scale-x-100 ${light ? 'bg-white/50' : 'bg-pine/50'}`} />
                       )}
                     </>
                   )}
@@ -90,7 +90,7 @@ export function Navbar() {
           <button
             ref={toggle} type="button" onClick={() => setOpen((o) => !o)}
             aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}
-            className={`relative grid size-12 place-items-center rounded-xl transition-[background-color,scale] active:scale-95 min-[1100px]:hidden ${light ? 'text-white hover:bg-white/10' : 'text-navy hover:bg-mist/70'}`}
+            className={`relative grid size-12 place-items-center rounded-xl transition-[background-color,scale] active:scale-95 min-[1100px]:hidden ${light ? 'text-white hover:bg-white/10' : 'text-board hover:bg-mist/70'}`}
           >
             {[
               { closed: { y: -7 }, opened: { y: 0, rotate: 45 } },
@@ -121,10 +121,10 @@ export function Navbar() {
                   <motion.li key={to} variants={fadeUp} className="border-b border-mist">
                     <NavLink
                       to={to} end={to === '/'} onClick={() => setOpen(false)}
-                      className="group flex items-center justify-between py-4 font-display text-2xl font-semibold tracking-tight text-navy aria-[current=page]:text-steel"
+                      className="group flex items-center justify-between py-4 font-display text-2xl font-semibold tracking-tight text-board aria-[current=page]:text-pine"
                     >
                       {label}
-                      <span className="size-2.5 scale-0 rounded-full bg-gold transition-transform group-aria-[current=page]:scale-100" />
+                      <span className="size-2.5 scale-0 rounded-full bg-copper transition-transform group-aria-[current=page]:scale-100" />
                     </NavLink>
                   </motion.li>
                 ))}

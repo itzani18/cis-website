@@ -33,7 +33,6 @@ Colours, fonts, radii and shadows are tokens at the top of `src/index.css`.
 
 | Item | Where |
 | --- | --- |
-| **Form delivery.** Forms validate but do not send. Visitors are told this and can send the same details on WhatsApp. Set a URL that accepts a JSON POST to switch delivery on. | `VITE_ENQUIRY_ENDPOINT` in `.env` (see `.env.example`) |
 | **Photographs.** Current images are stock, loaded from the Unsplash CDN. They do not show CIS staff, premises or clients. | `src/data/images.js` |
 | **Domain.** Add a canonical URL, `og:url`, a share image and a sitemap once the domain is known. | `index.html`, `public/` |
 | **Client references.** Confirm that HUDCO and CSEB agree to be named. | `src/pages/AmcSolutions.jsx` |
@@ -42,10 +41,12 @@ Colours, fonts, radii and shadows are tokens at the top of `src/index.css`.
 
 ## Connecting a CRM or automation
 
+Production builds post enquiries to the n8n workflow "CIS website enquiry" (`VITE_ENQUIRY_ENDPOINT` in `.env.production`). It saves the enquiry, alerts the owner on WhatsApp and answers `{ "ok": true, "id": "ENQ-W-..." }`. Only that answer shows the visitor "Enquiry registered". The dev server has no endpoint and runs the forms in demo mode.
+
 Every form calls `submitEnquiry()` in `src/lib/enquiry.js`, and nothing else sends data. The payload is:
 
 ```json
-{ "type": "AMC quotation request", "source": "/amc-it-solutions", "submittedAt": "ISO date",
+{ "type": "AMC quotation request", "website": "", "source": "/amc-it-solutions", "submittedAt": "ISO date",
   "fields": [{ "key": "phone", "label": "Phone", "value": "..." }] }
 ```
 

@@ -6,7 +6,7 @@ export const company = {
   city: 'Raipur, Chhattisgarh',
   phoneDisplay: '+91 99930 45616',
   phoneHref: 'tel:+919993045616',
-  // WhatsApp bot (n8n). Currently Meta's test number: it only replies to recipients added in the Meta app.
+  // WhatsApp bot (n8n workflow cis_chatbot).
   whatsappNumber: '15559231244',
   whatsappDisplay: '+1 555 923 1244',
   addressLines: [

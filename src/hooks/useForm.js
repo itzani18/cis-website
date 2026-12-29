@@ -12,6 +12,7 @@ export function useForm({ type, initial, validate, toFields }) {
   const [touched, setTouched] = useState({})
   const [status, setStatus] = useState('idle') // idle | sending | sent | demo | error
   const [payload, setPayload] = useState(null)
+  const [enquiryId, setEnquiryId] = useState('')
 
   const allErrors = validate(values)
   const errors = Object.fromEntries(Object.entries(allErrors).filter(([k, m]) => m && touched[k]))
@@ -36,11 +37,13 @@ export function useForm({ type, initial, validate, toFields }) {
       formRef.current?.querySelector(`[data-field="${invalid[0]}"], [name="${invalid[0]}"]`)?.focus()
       return
     }
-    const next = buildPayload(type, toFields(values))
+    const next = buildPayload(type, toFields(values), formRef.current?.elements.website?.value)
     setPayload(next)
     setStatus('sending')
     try {
-      setStatus((await submitEnquiry(next)).status)
+      const result = await submitEnquiry(next)
+      setEnquiryId(result.id ?? '')
+      setStatus(result.status)
     } catch {
       setStatus('error')
     }
@@ -53,5 +56,5 @@ export function useForm({ type, initial, validate, toFields }) {
     setStatus('idle')
   }
 
-  return { formRef, values, errors, status, payload, setValue, bind, onSubmit, reset, edit }
+  return { formRef, values, errors, status, payload, enquiryId, setValue, bind, onSubmit, reset, edit }
 }
